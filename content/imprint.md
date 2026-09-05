@@ -11,7 +11,7 @@ Erikaweg 13b\
 Germany
 
 Phone: +49 40 7968 7272 \
-Email: inquiry@e13.dev
+Email: inquiry@e13-capital.com
 
 Managing Director: Max Jonas Werner\
 Court of Registration: Amtsgericht Hamburg\

@@ -1,5 +1,5 @@
 title: "E13 Capital & Technology"
-baseURL: "https://www.e13.dev"
+baseURL: "https://www.e13-capital.com"
 languageCode": "en-us"
 theme: "piko"
 
@@ -34,7 +34,7 @@ minify:
 
 params:
   ShowFullTextinRSS: true
-  projectRepo: https://github.com/e13-dev/website
+  projectRepo: https://github.com/e13-tech/website
   analytics:
     google:
       SiteVerificationTag: # Google Site Verification
