@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Title) }}
+<section class="section"><div class="wrap narrow"><div class="prose">{{ .Content }}</div></div></section>
+{{ end }}

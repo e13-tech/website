@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Title "lead" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap">
+  <div class="grid grid-3 team">
+    {{- range site.Taxonomies.people }}
+    <a class="person-card" href="{{ .Page.Permalink }}">
+      <img src="{{ .Page.Params.Photo | relURL }}" alt="{{ .Page.Params.Name }}" loading="lazy">
+      <strong>{{ .Page.Params.Name }}</strong>
+      <span>{{ .Page.Params.Role }}</span>
+    </a>
+    {{- end }}
+  </div>
+</div></section>
+{{ end }}

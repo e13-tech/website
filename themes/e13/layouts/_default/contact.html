@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Title "lead" .Description "image" .Params.image) }}
+<section class="section">
+  <div class="wrap narrow">
+    <div class="prose">{{ .Content }}</div>
+    <form class="form" id="fs-frm" name="simple-contact-form" accept-charset="utf-8" action="{{ site.Params.contactFormAction }}" method="post">
+      <div class="field">
+        <label for="full-name">Full name</label>
+        <input type="text" name="name" id="full-name" placeholder="First and last name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email-address">Email address</label>
+        <input type="email" name="_replyto" id="email-address" placeholder="mail@example.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea rows="6" name="message" id="message" placeholder="Please briefly describe what you would like to talk about." required></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="E13 Contact Form Submission">
+      <button class="btn btn-primary" type="submit">Send inquiry {{ partial "icon.html" "arrow-right" }}</button>
+    </form>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,4 @@
+{{- $parts := slice -}}
+{{- if not .Date.IsZero }}{{ $parts = $parts | append (printf "<time datetime=\"%s\">%s</time>" (.Date.Format "2006-01-02") (.Date.Format (default "January 2, 2006" site.Params.DateFormat))) }}{{ end -}}
+{{- with partial "author.html" . }}{{ $parts = $parts | append (string .) }}{{ end -}}
+{{- delimit $parts "<span class=\"sep\" aria-hidden=\"true\">·</span>" | safeHTML -}}

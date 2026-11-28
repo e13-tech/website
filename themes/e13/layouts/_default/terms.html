@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Title "lead" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap">
+  {{- range .Data.Terms.Alphabetical }}
+  <a class="tag" href="{{ .Page.Permalink }}">{{ .Page.Title }} <sup>{{ .Count }}</sup></a>
+  {{- end }}
+</div></section>
+{{ end }}

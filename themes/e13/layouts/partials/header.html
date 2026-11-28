@@ -1,0 +1,29 @@
+{{- $label := site.Params.label.text | default site.Title }}
+{{- $cur := . }}
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label }} (Alt + h)">
+      <img src="{{ site.Params.label.lightNavIcon | relURL }}" alt="" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">E13</span>
+        <span class="brand-sub">Capital &amp; Technology</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle menu">
+      <span class="when-closed">{{ partial "icon.html" "menu" }}</span>
+      <span class="when-open">{{ partial "icon.html" "x" }}</span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <ul>
+        {{- range site.Menus.main }}
+        {{- $active := or (eq $cur.RelPermalink (printf "%s/" (strings.TrimSuffix "/" .URL))) (and (ne .URL "/") (hasPrefix $cur.RelPermalink (printf "%s/" (strings.TrimSuffix "/" .URL)))) }}
+        <li>
+          <a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}{{ if .Pre }} aria-label="{{ .Name }}" title="{{ .Name }}"{{ end }}>
+            {{- if .Pre }}{{ partial "icon.html" .Pre }}<span class="sr-only">{{ .Name }}</span>{{ else }}{{ .Name }}{{ end -}}
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

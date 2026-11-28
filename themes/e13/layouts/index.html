@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $h := site.Params.homepage }}
+{{- if not $h.disableHeroSection }}
+<section class="hero hero-home" style="--hero-image:url('{{ $h.heroBackgroundImage | relURL }}')">
+  <div class="wrap hero-inner">
+    <h1 class="sr-only">{{ $h.heroTitle }}</h1>
+    {{- with $h.heroDescription }}<p class="hero-text">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with $h.pillars }}
+<section class="pillars">
+  <div class="wrap grid grid-3">
+    {{- range . }}
+    <div class="pillar">
+      <span class="pillar-mark" aria-hidden="true"></span>
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- if not $h.disableAboutSection }}
+<section class="section">
+  <div class="wrap narrow">
+    <header class="section-head">
+      <h2>{{ $h.aboutTitle }}</h2>
+      {{- with $h.aboutDescription }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">{{ $h.aboutContent | markdownify }}</div>
+  </div>
+</section>
+{{- end }}
+
+{{- if not $h.disableBlogSection }}
+<section class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{{ $h.blogTitle }}</h2>
+      {{- with $h.blogDescription }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+    <div class="grid grid-3">
+      {{- range first 3 (where site.RegularPages "Type" "in" site.Params.mainSections) }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    <p class="center"><a class="btn btn-outline" href="{{ "/blog" | absLangURL }}">{{ $h.seeMoreText }} {{ partial "icon.html" "arrow-right" }}</a></p>
+  </div>
+</section>
+{{- end }}
+
+{{- with $h.ctaTitle }}
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>{{ . }}</h2>
+      {{- with $h.ctaText }}<p>{{ . }}</p>{{ end }}
+    </div>
+    <a class="btn btn-light" href="{{ $h.heroCTAPrimaryUrl | relURL }}">{{ $h.heroCTAPrimaryText }} {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+</section>
+{{- end }}
+{{ end }}

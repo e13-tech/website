@@ -1,0 +1,20 @@
+{{- if not (.Param "hideFooter") }}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="{{ site.Params.label.lightNavIcon | relURL }}" alt="" width="32" height="32">
+      <div>
+        <strong>E13 Capital &amp; Technology GmbH</strong>
+        <span>Hamburg, Germany</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      {{- range site.Menus.main }}{{ if not .Pre }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}{{ end }}
+      <a href="{{ "/imprint" | absLangURL }}">Imprint / Legal Notice</a>
+      {{- with site.Params.projectRepo }}<a href="{{ . }}">Source Code</a>{{ end }}
+    </nav>
+  </div>
+  <div class="wrap footer-copy">&copy; {{ now.Year }} E13 Capital &amp; Technology GmbH</div>
+</footer>
+{{- end }}
+{{- partial "extendfooter.html" . }}

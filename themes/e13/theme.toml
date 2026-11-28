@@ -1,0 +1,7 @@
+name = "E13"
+license = "MIT"
+description = "A modern, professional theme for E13 Capital & Technology, built around the crimson of the E13 logo."
+min_version = "0.123.0"
+
+[author]
+  name = "E13 Capital & Technology"

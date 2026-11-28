@@ -1,0 +1,19 @@
+{{ $script := resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{- if and (eq .Kind "page") (site.Params.ShowCodeCopyButtons) }}
+<script>
+document.querySelectorAll('pre > code').forEach(function (code) {
+  var pre = code.parentNode, wrap = pre.parentNode;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'copy-code'; btn.textContent = 'copy';
+  btn.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code.textContent);
+    btn.textContent = 'copied!';
+    setTimeout(function () { btn.textContent = 'copy'; }, 2000);
+  });
+  (wrap.classList.contains('highlight') ? wrap : pre).appendChild(btn);
+  (wrap.classList.contains('highlight') ? wrap : pre).classList.add('has-copy');
+});
+</script>
+{{- end }}
