@@ -1,7 +1,7 @@
 title: "E13 Capital & Technology"
 baseURL: "https://www.e13-capital.com"
 languageCode": "en-us"
-theme: "piko"
+theme: "e13"
 
 DefaultContentLanguage: "en"
 googleAnalytics: ""
@@ -80,12 +80,21 @@ params:
     disableHeroSection: false
     heroUpperTitle: 
     heroTitle: E13 Capital & Technology
-    heroDescription: 
+    heroDescription: Building and supporting the next generation of European technology companies.
     heroCTASecondaryText:
     heroCTASecondaryUrl: ""
     heroCTAPrimaryText: Contact Us
     heroCTAPrimaryUrl: "/contact/"
     heroBackgroundImage: "/images/bg.jpg"
+    pillars:
+    - title: European technology
+      text: We invest in European companies and individuals and believe in the innovative power of the continent's tech sector.
+    - title: Cloud native
+      text: Containers, software bills of material, provenance attestations and a continuous delivery mindset drive successful IT projects.
+    - title: Open Source first
+      text: We prefer Open Source for better security, quality and benefit to society, and encourage publishing under OSI-approved licenses.
+    ctaTitle: Let's talk about your next step
+    ctaText: If you're interested in learning more about E13, we'd love to chat.
     # Blog Section
     disableBlogSection: true
     blogTitle: Latest Posts
@@ -134,11 +143,6 @@ params:
     - permalink
     - summary
     - content
-  plugins:
-    css:
-    - link: plugins/css/pico.min.css
-    js:
-    - link: plugins/js/feather.min.js
 menus:
   main: # Main Menu
   - name: Blog

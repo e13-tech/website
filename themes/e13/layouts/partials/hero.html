@@ -1,0 +1,7 @@
+{{- /* Page hero. Context: dict "title" "lead" "image" */ -}}
+<section class="hero hero-page"{{ with .image }} style="--hero-image:url('{{ . | relURL }}')"{{ end }}>
+  <div class="wrap">
+    <h1>{{ .title }}</h1>
+    {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>

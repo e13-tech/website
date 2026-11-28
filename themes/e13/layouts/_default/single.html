@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="article">
+  <header class="article-head">
+    <div class="wrap narrow">
+      <p class="meta">{{ partial "post_meta.html" . }}</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- with .GetTerms "tags" }}<p class="tags">{{ range . }}<a class="tag" href="{{ .Permalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
+    </div>
+  </header>
+  <div class="wrap narrow">
+    {{- with .Params.cover.image }}
+    <figure class="cover">
+      <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt }}">
+      {{- with $.Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+    {{- if .Param "ShowToc" }}
+    <aside class="toc">{{ partial "toc.html" . }}</aside>
+    {{- end }}
+    <div class="prose">
+      {{- if not (.Param "disableAnchoredHeadings") }}{{ partial "anchored_headings.html" .Content }}{{ else }}{{ .Content }}{{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}

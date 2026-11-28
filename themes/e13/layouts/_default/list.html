@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Title "lead" .Description "image" .Params.image) }}
+<section class="section">
+  <div class="wrap">
+    {{- $pages := union .RegularPages .Sections }}
+    {{- if eq .Section "blog" }}{{ $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}{{ end }}
+    {{- $paginator := .Paginate $pages }}
+    <div class="grid grid-3">
+      {{- range $paginator.Pages }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    {{- if gt $paginator.TotalPages 1 }}
+    <nav class="pagination" aria-label="Pagination">
+      {{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&laquo; Previous</a>{{ else }}<span class="disabled">&laquo; Previous</span>{{ end }}
+      {{- range $paginator.Pagers }}
+      <a href="{{ .URL }}"{{ if eq . $paginator }} class="active" aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+      {{- end }}
+      {{- if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">Next &raquo;</a>{{ else }}<span class="disabled">Next &raquo;</span>{{ end }}
+    </nav>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

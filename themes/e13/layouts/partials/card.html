@@ -1,0 +1,14 @@
+<a class="card" href="{{ .RelPermalink }}">
+  {{- with .Params.cover.image }}
+  <figure class="card-media"><img src="{{ . | relURL }}" alt="" loading="lazy"></figure>
+  {{- end }}
+  <div class="card-body">
+    <p class="meta">
+      {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "January 2, 2006" site.Params.DateFormat) }}</time>{{ end }}
+      {{- with .Params.people }}<span class="sep" aria-hidden="true">·</span>{{ delimit . ", " }}{{ end -}}
+    </p>
+    <h3>{{ .Title }}</h3>
+    {{- with .Description }}<p>{{ . | plainify | htmlUnescape | truncate 140 }}</p>{{ end }}
+    <span class="card-more">Read more {{ partial "icon.html" "arrow-right" }}</span>
+  </div>
+</a>

@@ -1,0 +1,30 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ with .Title }}{{ . }} | {{ end }}{{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if or .IsPage .IsSection }}{{ .Summary | plainify | truncate 160 | default (printf "%s - %s" .Title site.Title) }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ with .Params.canonicalURL }}{{ trim . " " }}{{ else }}{{ .Permalink }}{{ end }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b00043">
+{{- with site.Params.analytics.google.SiteVerificationTag }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+{{- with site.Params.analytics.bing.SiteVerificationTag }}<meta name="msvalidate.01" content="{{ . }}">{{ end }}
+
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- if and (eq .Kind "page") (not (site.Params.assets.disableHLJS | default .Params.disableHLJS)) }}
+{{- $hl := resources.Get "js/highlight.min.js" | minify | fingerprint }}
+<script defer src="{{ $hl.RelPermalink }}" integrity="{{ $hl.Data.Integrity }}" onload="hljs.initHighlightingOnLoad();"></script>
+{{- end }}
+
+{{- $icon := site.Params.assets.favicon | default "/images/e13_path.svg" }}
+<link rel="icon" type="image/svg+xml" href="{{ $icon | absURL }}">
+<link rel="apple-touch-icon" href="{{ site.Params.assets.apple_touch_icon | default $icon | absURL }}">
+
+{{ hugo.Generator }}
+{{ range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type | html }}" href="{{ .Permalink | safeURL }}">
+{{ end -}}
+{{- template "_internal/opengraph.html" . }}
+{{- template "_internal/twitter_cards.html" . }}
+{{- template "_internal/schema.html" . }}

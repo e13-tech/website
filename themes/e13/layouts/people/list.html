@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "title" .Params.Name "lead" .Params.Role "image" .Params.Image) }}
+<section class="section">
+  <div class="wrap">
+    <div class="profile">
+      <img class="profile-photo" src="{{ .Params.Photo | relURL }}" alt="{{ .Params.Name }}">
+      <div>
+        <h2>{{ .Params.Name }}</h2>
+        <p class="role">{{ .Params.Role }}</p>
+        <p>{{ .Params.About }}</p>
+        {{- with .Params.pgp }}<p>{{ $.Params.Name }}’s PGP key is available <a href="{{ . }}">here</a>.</p>{{ end }}
+        <p class="social">
+          {{- with .Params.Linkedin }}<a href="{{ . }}" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>{{ end }}
+          {{- with .Params.Github }}<a href="https://github.com/{{ . }}" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>{{ end }}
+          {{- with .Params.Slack }}<a href="{{ . }}" aria-label="Slack">{{ partial "icon.html" "slack" }}</a>{{ end }}
+          {{- with .Params.Stackoverflow }}<a href="{{ . }}" aria-label="Stack Overflow">{{ partial "icon.html" "stackoverflow" }}</a>{{ end }}
+        </p>
+      </div>
+    </div>
+    <h2 class="posts-title">Blog posts</h2>
+    <ul class="post-list">
+      {{- range .Pages }}
+      <li>
+        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "January 2, 2006" site.Params.DateFormat) }}</time>{{ end }}
+        <a href="{{ .Permalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
